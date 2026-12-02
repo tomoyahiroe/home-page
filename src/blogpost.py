@@ -5,7 +5,9 @@ https://github.com/choldgraf/choldgraf.github.io/blob/main/src/blogpost.py
 """
 import argparse
 import json
+import re
 import sys
+import unicodedata
 from yaml import safe_load
 from pathlib import Path
 from datetime import datetime, timezone
@@ -15,6 +17,52 @@ import unist as u
 DEFAULTS = {"number": 10}
 
 root = Path(__file__).parent.parent
+
+# Summary length in display width: full-width (CJK) characters count as 2,
+# so a Japanese summary gets ~120 characters and an English one ~240.
+SUMMARY_WIDTH = 240
+
+
+def strip_markdown(content: str) -> str:
+    """Turn MyST Markdown into plain prose, dropping code, figures and comments."""
+    lines = []
+    fence = None
+    for line in content.splitlines():
+        s = line.strip()
+        m = re.match(r"^(`{3,}|:{3,})", s)
+        if m:
+            if fence is None:
+                fence = m.group(1)
+            elif s == fence:
+                fence = None
+            continue
+        if fence is not None or not s:
+            continue
+        if s.startswith(("#", "%", "--", "++", "|")):
+            continue
+        s = re.sub(r"^(>|[-*+]|\d+\.)\s+", "", s)
+        lines.append(s)
+    text = " ".join(lines)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)  # images
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)  # links -> link text
+    text = re.sub(r"\{[\w-]+\}`([^`]*)`", r"\1", text)  # MyST roles
+    text = re.sub(r"\*\*|__|`", "", text)  # bold and inline code markers
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def truncate(text: str, max_width: int = SUMMARY_WIDTH) -> str:
+    """Cut text to a display width, adding an ellipsis if it was shortened."""
+    width = 0
+    for i, ch in enumerate(text):
+        width += 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
+        if width > max_width:
+            return text[:i].rstrip() + "…"
+    return text
+
+
+def summarize(content: str) -> str:
+    return truncate(strip_markdown(content))
+
 
 # Aggregate all posts from the markdown and ipynb files
 posts = []
@@ -39,18 +87,9 @@ for ifile in root.rglob("blog/**/*.md"):
                 meta["title"] = ii.replace("#", "").strip()
                 break
 
-    # Summarize content
-    skip_lines = ["#", "--", "%", "++"]
-    content = "\n".join(
-        ii
-        for ii in content.splitlines()
-        if not any(ii.startswith(char) for char in skip_lines)
-    )
-    N_WORDS = 50
-    words = " ".join(content.split(" ")[:N_WORDS])
     if not "author" in meta or not meta["author"]:
         meta["author"] = "tomoyahiroe"
-    meta["content"] = meta.get("description", words)
+    meta["content"] = meta.get("description") or summarize(content)
     posts.append(meta)
 # Convert string dates to datetime objects and filter out invalid dates
 valid_posts = []

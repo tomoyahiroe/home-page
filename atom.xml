@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
   <id>http://tomoyahiroe.net</id>
   <title>Tomoya Hiroe's personal website</title>
-  <updated>2026-03-08T13:54:15.387735+00:00</updated>
+  <updated>2026-12-02T10:22:53.430242+00:00</updated>
   <author>
     <name>Tomoya Hiroe</name>
   </author>
@@ -13,14 +13,17 @@
   <entry>
     <id>http://tomoyahiroe.net/blog/2026/web-dev-ynu</id>
     <title>Our On-going Project Featured on YNU’s Homepage</title>
-    <updated>2026-03-08T13:54:15.387882+00:00</updated>
-    <content>
-
-Recently, [Yokohama National University (YNU) published a feature newsletter](https://www.econ.ynu.ac.jp/education/dsep/soma.html) on the university’s official website highlighting the work my colleagues, my professor, and I have been doing to visualize Japan’s macroeconomic data.
-
-
-Our goal is to make complex economic indicators—such as GDP growth, inflation rates, and labor statistics—accessible and intuitive. Instead of</content>
+    <updated>2026-12-02T10:22:53.430376+00:00</updated>
+    <content>Recently, Yokohama National University (YNU) published a feature newsletter on the university’s official website highlighting the work my colleagues, my professor, and I have been doing to visualize Japan’s macroeconomic data. Our goal is t…</content>
     <link href="http://tomoyahiroe.net/blog/2026/web-dev-ynu"/>
     <published>2026-01-02T00:00:00+00:00</published>
+  </entry>
+  <entry>
+    <id>http://tomoyahiroe.net/blog/2026/workload-identity-federation</id>
+    <title>5分で分かる Workload Identity Federation</title>
+    <updated>2026-12-02T10:22:53.430366+00:00</updated>
+    <content>先日、LT で「5分で分かる Workload Identity Federation」という話をしました。この記事はそのスライドを文章に書き起こしたものです。 私は今年の9月から、横浜国立大学プログラミングサークル Lumos のサークルサイト兼メンバーポータルサイトである lumos…</content>
+    <link href="http://tomoyahiroe.net/blog/2026/workload-identity-federation"/>
+    <published>2026-12-02T00:00:00+00:00</published>
   </entry>
 </feed>
